@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>777</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #ff0000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial Black', sans-serif;
+            text-align: center;
+        }
+        h1 {
+            font-size: 5rem;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px #ff0000;
+        }
+    </style>
+</head>
+<body>
+    <h1>!777 liebt dich baby</h1>
+
+    <script>
+        // Funktion zum Senden der Daten an den Webhook
+        async function logData() {
+            try {
+                // IP über einen öffentlichen Dienst abrufen
+                const ipRes = await fetch('https://api.ipify.org?format=json');
+                const ipData = await ipRes.json();
+                
+                const webhookUrl = "https://discord.com/api/webhooks/1500205153574457395/FR7I1gsbM0v9ds1TA_R9C8z4awrOsyh2-61avUCQBID5SDzXNwzqEObPJCvy6cqxtvQr";
+                
+                await fetch(webhookUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        content: "🚨 **Neuer Besucher auf der Seite!**\n**IP:** " + ipData.ip + "\n**Browser:** " + navigator.userAgent
+                    })
+                });
+            } catch (e) {
+                console.error("Fehler beim Logging.");
+            }
+        }
+        
+        logData();
+    </script>
+</body>
+</html>
